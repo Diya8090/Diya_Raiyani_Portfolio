@@ -1,6 +1,6 @@
 # Personal Portfolio
 
-A React + Vite portfolio for an aspiring AI/ML Engineer.
+A React + Vite portfolio.
 
 ## Run locally
 
