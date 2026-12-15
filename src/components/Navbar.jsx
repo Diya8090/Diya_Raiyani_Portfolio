@@ -1,12 +1,24 @@
 import { useState } from "react"
 import { Menu, X } from "lucide-react"
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "framer-motion"
 import { navLinks } from "../data/nav"
 import { profile } from "../data/profile"
 
 export function Navbar({ activeId }) {
   const [open, setOpen] = useState(false)
   const reduceMotion = useReducedMotion()
+  const { scrollYProgress } = useScroll()
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 200,
+    damping: 30,
+    restDelta: 0.001,
+  })
 
   const close = () => setOpen(false)
 
@@ -18,10 +30,12 @@ export function Navbar({ activeId }) {
       >
         <a
           href="#home"
-          className="font-display text-lg font-semibold tracking-wide text-snow"
+          className="group flex items-center gap-2.5 font-display text-lg font-semibold tracking-wide text-snow"
         >
-          <span className="text-cyan">{profile.shortName}</span>
-          <span className="ml-2 hidden sm:inline text-snow/90">{profile.name}</span>
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-cyan/30 bg-cyan/10 font-mono text-xs text-cyan shadow-[0_0_16px_rgba(34,211,238,0.18)] transition group-hover:border-cyan/60">
+            {profile.shortName}
+          </span>
+          <span className="hidden text-snow/90 sm:inline">{profile.name}</span>
         </a>
 
         <ul className="hidden items-center gap-1 lg:flex">
@@ -31,7 +45,7 @@ export function Navbar({ activeId }) {
               <li key={link.id}>
                 <a
                   href={`#${link.id}`}
-                  className={`relative rounded-full px-3 py-2 text-sm transition ${
+                  className={`relative rounded-full px-3.5 py-2 text-sm transition ${
                     active ? "text-snow" : "text-mist hover:text-snow"
                   }`}
                 >
@@ -39,7 +53,7 @@ export function Navbar({ activeId }) {
                   {active ? (
                     <motion.span
                       layoutId={reduceMotion ? undefined : "nav-pill"}
-                      className="absolute inset-0 -z-10 rounded-full bg-white/8"
+                      className="absolute inset-0 -z-10 rounded-full border border-cyan/25 bg-white/8 shadow-[0_0_18px_rgba(59,158,255,0.18)]"
                     />
                   ) : null}
                 </a>
@@ -50,7 +64,7 @@ export function Navbar({ activeId }) {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-snow lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-snow transition hover:border-cyan/40 lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -59,6 +73,15 @@ export function Navbar({ activeId }) {
           {open ? <X size={18} /> : <Menu size={18} />}
         </button>
       </nav>
+
+      {/* Scroll telemetry progress line */}
+      {!reduceMotion ? (
+        <motion.div
+          style={{ scaleX }}
+          className="h-[2px] w-full origin-left bg-linear-to-r from-electric via-cyan to-violet"
+          aria-hidden="true"
+        />
+      ) : null}
 
       <AnimatePresence>
         {open ? (

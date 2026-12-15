@@ -1,8 +1,10 @@
 import { useState } from "react"
-import { Mail, Send } from "lucide-react"
+import { Mail, Radio, Send } from "lucide-react"
 import { GitHubIcon, LinkedInIcon } from "../components/BrandIcons"
+import { MagneticButton } from "../components/MagneticButton"
 import { MotionSection } from "../components/MotionSection"
 import { SectionHeading } from "../components/SectionHeading"
+import { TiltCard } from "../components/TiltCard"
 import { profile } from "../data/profile"
 
 const initialForm = { name: "", email: "", subject: "", message: "" }
@@ -46,29 +48,49 @@ export function Contact() {
   }
 
   const fieldClass =
-    "w-full rounded-xl border border-white/12 bg-white/4 px-4 py-3 text-sm text-snow placeholder:text-mist/60 focus:border-electric/60"
+    "w-full rounded-xl border border-white/12 bg-white/4 px-4 py-3 text-sm text-snow placeholder:text-mist/60 transition focus:border-cyan/60 focus:bg-white/6 focus:shadow-[0_0_20px_rgba(34,211,238,0.14)] focus:outline-none"
 
   return (
-    <section id="contact" className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <section id="contact" className="mx-auto max-w-6xl px-4 py-22 sm:px-6">
       <MotionSection>
         <SectionHeading
-          eyebrow="Contact"
+          eyebrow="Transmission Console"
           title="Let’s build something intelligent"
           description="Use the form for a first draft. Until an email service is connected, messages stay on this page."
         />
+
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="glass rounded-2xl p-6">
-            <h3 className="font-display text-xl font-semibold text-snow">
-              Direct channels
-            </h3>
-            <ul className="mt-6 space-y-4">
+          <TiltCard as="div" maxTilt={5} className="rounded-3xl p-6 sm:p-7">
+            <div className="flex items-center justify-between">
+              <h3 className="font-display text-xl font-semibold text-snow">
+                Direct channels
+              </h3>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan/25 bg-cyan/10 px-2.5 py-1 font-mono text-[10px] tracking-[0.16em] text-cyan uppercase">
+                <Radio size={12} aria-hidden="true" />
+                Active Nodes
+              </span>
+            </div>
+
+            <p className="mt-3 text-sm leading-relaxed text-mist">
+              Open to AI/ML engineering roles, research collaborations, and
+              intelligent software projects.
+            </p>
+
+            <ul className="mt-6 space-y-3.5">
               <li>
                 <a
                   href={`mailto:${profile.email}`}
-                  className="flex items-center gap-3 text-sm text-mist hover:text-snow"
+                  className="group flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/4 p-3.5 text-sm text-mist transition hover:border-cyan/45 hover:bg-cyan/8 hover:text-snow"
                 >
-                  <Mail size={18} className="text-cyan" aria-hidden="true" />
-                  {profile.email}
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan/25 bg-cyan/10 text-cyan transition group-hover:shadow-[0_0_16px_rgba(34,211,238,0.3)]">
+                    <Mail size={18} aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="font-mono text-[10px] tracking-[0.18em] text-cyan/80 uppercase">
+                      Email
+                    </p>
+                    <p className="text-snow/90">{profile.email}</p>
+                  </div>
                 </a>
               </li>
               <li>
@@ -76,10 +98,17 @@ export function Contact() {
                   href={profile.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-3 text-sm text-mist hover:text-snow"
+                  className="group flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/4 p-3.5 text-sm text-mist transition hover:border-cyan/45 hover:bg-cyan/8 hover:text-snow"
                 >
-                  <GitHubIcon size={18} className="text-cyan" />
-                  GitHub profile
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-electric/25 bg-electric/10 text-electric transition group-hover:text-cyan group-hover:shadow-[0_0_16px_rgba(59,158,255,0.3)]">
+                    <GitHubIcon size={18} />
+                  </span>
+                  <div>
+                    <p className="font-mono text-[10px] tracking-[0.18em] text-electric/90 uppercase">
+                      Code Repository
+                    </p>
+                    <p className="text-snow/90">GitHub profile</p>
+                  </div>
                 </a>
               </li>
               <li>
@@ -87,16 +116,36 @@ export function Contact() {
                   href={profile.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-3 text-sm text-mist hover:text-snow"
+                  className="group flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/4 p-3.5 text-sm text-mist transition hover:border-cyan/45 hover:bg-cyan/8 hover:text-snow"
                 >
-                  <LinkedInIcon size={18} className="text-cyan" />
-                  LinkedIn profile
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-violet/30 bg-violet/12 text-violet transition group-hover:text-cyan group-hover:shadow-[0_0_16px_rgba(139,124,255,0.3)]">
+                    <LinkedInIcon size={18} />
+                  </span>
+                  <div>
+                    <p className="font-mono text-[10px] tracking-[0.18em] text-violet/90 uppercase">
+                      Professional Network
+                    </p>
+                    <p className="text-snow/90">LinkedIn profile</p>
+                  </div>
                 </a>
               </li>
             </ul>
-          </div>
+          </TiltCard>
 
-          <form className="glass rounded-2xl p-6" onSubmit={onSubmit} noValidate>
+          <form
+            className="holo-panel rounded-3xl p-6 sm:p-7"
+            onSubmit={onSubmit}
+            noValidate
+          >
+            <div className="mb-5 flex items-center justify-between border-b border-white/8 pb-4">
+              <span className="font-mono text-xs tracking-[0.18em] text-cyan uppercase">
+                Message Interface
+              </span>
+              <span className="font-mono text-[10px] tracking-[0.16em] text-mist/70 uppercase">
+                Draft Mode
+              </span>
+            </div>
+
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block text-sm">
                 <span className="mb-2 block text-snow">Name</span>
@@ -108,7 +157,9 @@ export function Contact() {
                   autoComplete="name"
                 />
                 {errors.name ? (
-                  <span className="mt-1 block text-xs text-red-300">{errors.name}</span>
+                  <span className="mt-1 block text-xs text-red-300">
+                    {errors.name}
+                  </span>
                 ) : null}
               </label>
               <label className="block text-sm">
@@ -122,7 +173,9 @@ export function Contact() {
                   autoComplete="email"
                 />
                 {errors.email ? (
-                  <span className="mt-1 block text-xs text-red-300">{errors.email}</span>
+                  <span className="mt-1 block text-xs text-red-300">
+                    {errors.email}
+                  </span>
                 ) : null}
               </label>
             </div>
@@ -135,7 +188,9 @@ export function Contact() {
                 className={fieldClass}
               />
               {errors.subject ? (
-                <span className="mt-1 block text-xs text-red-300">{errors.subject}</span>
+                <span className="mt-1 block text-xs text-red-300">
+                  {errors.subject}
+                </span>
               ) : null}
             </label>
             <label className="mt-4 block text-sm">
@@ -148,16 +203,22 @@ export function Contact() {
                 className={`${fieldClass} resize-y`}
               />
               {errors.message ? (
-                <span className="mt-1 block text-xs text-red-300">{errors.message}</span>
+                <span className="mt-1 block text-xs text-red-300">
+                  {errors.message}
+                </span>
               ) : null}
             </label>
-            <button
+
+            <MagneticButton
+              as="button"
               type="submit"
-              className="mt-5 inline-flex items-center gap-2 rounded-full bg-electric px-5 py-2.5 text-sm font-semibold text-ink hover:bg-cyan"
+              strength={0.18}
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-linear-to-r from-electric to-cyan px-6 py-3 text-sm font-semibold text-ink shadow-[0_0_24px_rgba(59,158,255,0.3)] transition hover:shadow-[0_0_32px_rgba(34,211,238,0.45)]"
             >
               <Send size={16} aria-hidden="true" />
               Send message
-            </button>
+            </MagneticButton>
+
             {status ? (
               <p className="mt-4 text-sm text-cyan" role="status">
                 {status}

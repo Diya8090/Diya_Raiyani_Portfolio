@@ -1,4 +1,6 @@
 import { BackgroundEffects } from "./components/BackgroundEffects"
+import { BootSequence } from "./components/BootSequence"
+import { CustomCursor } from "./components/CustomCursor"
 import { Footer } from "./components/Footer"
 import { Navbar } from "./components/Navbar"
 import { navLinks } from "./data/nav"
@@ -18,6 +20,8 @@ export default function App() {
 
   return (
     <>
+      <BootSequence />
+      <CustomCursor />
       <a
         href="#home"
         className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] focus:rounded-md focus:bg-electric focus:px-3 focus:py-2 focus:text-ink"

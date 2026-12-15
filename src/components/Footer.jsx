@@ -3,9 +3,9 @@ import { navLinks } from "../data/nav"
 import { profile } from "../data/profile"
 import { SocialLinks } from "./SocialLinks"
 
-export function Footer() {
-  const year = new Date().getFullYear()
+const CURRENT_YEAR = new Date().getFullYear()
 
+export function Footer() {
   return (
     <footer className="border-t border-white/8">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 sm:px-6 lg:flex-row lg:items-start lg:justify-between">
@@ -36,7 +36,7 @@ export function Footer() {
         </div>
       </div>
       <p className="border-t border-white/8 px-4 py-4 text-center text-xs text-mist/80">
-        © {year} {profile.name}. Built for showcasing AI/ML work.
+        © {CURRENT_YEAR} {profile.name}. Built for showcasing AI/ML work.
       </p>
     </footer>
   )

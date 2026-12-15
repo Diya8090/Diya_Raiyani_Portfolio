@@ -1,12 +1,22 @@
 export function SectionHeading({ eyebrow, title, description }) {
   return (
-    <div className="mx-auto mb-12 max-w-2xl text-center">
+    <div className="mx-auto mb-14 max-w-2xl text-center">
       {eyebrow ? (
-        <p className="mb-3 font-mono text-xs tracking-[0.22em] text-cyan uppercase">
-          {eyebrow}
-        </p>
+        <div className="mb-3 inline-flex items-center gap-3">
+          <span
+            className="h-px w-8 bg-linear-to-r from-transparent to-cyan/70"
+            aria-hidden="true"
+          />
+          <p className="font-mono text-xs tracking-[0.24em] text-cyan uppercase">
+            {eyebrow}
+          </p>
+          <span
+            className="h-px w-8 bg-linear-to-l from-transparent to-cyan/70"
+            aria-hidden="true"
+          />
+        </div>
       ) : null}
-      <h2 className="font-display text-3xl font-semibold tracking-tight text-snow sm:text-4xl">
+      <h2 className="font-display text-3xl font-semibold tracking-tight text-snow glow-text sm:text-4xl">
         {title}
       </h2>
       {description ? (

@@ -48,27 +48,98 @@ body {
 
 .glass {
   background: linear-gradient(
-    160deg,
-    rgba(18, 32, 62, 0.72),
-    rgba(8, 14, 28, 0.55)
+    155deg,
+    rgba(16, 30, 60, 0.72),
+    rgba(7, 13, 28, 0.58)
   );
-  border: 1px solid rgba(120, 170, 255, 0.16);
+  border: 1px solid rgba(120, 175, 255, 0.16);
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.02) inset,
-    0 18px 50px rgba(0, 0, 0, 0.28);
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+    0 20px 54px rgba(0, 0, 0, 0.36);
   backdrop-filter: blur(18px);
 }
 
+.holo-panel {
+  position: relative;
+  background: linear-gradient(
+    150deg,
+    rgba(16, 31, 62, 0.74) 0%,
+    rgba(8, 14, 30, 0.64) 55%,
+    rgba(14, 22, 48, 0.7) 100%
+  );
+  border: 1px solid rgba(110, 175, 255, 0.18);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+    0 24px 60px rgba(2, 6, 18, 0.55),
+    0 0 36px rgba(59, 158, 255, 0.06);
+  backdrop-filter: blur(20px);
+}
+
+.holo-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.28),
+    rgba(59, 158, 255, 0.06) 42%,
+    rgba(139, 124, 255, 0.26)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.65;
+  transition: opacity 0.35s ease;
+}
+
+.holo-panel:hover::before {
+  opacity: 1;
+}
+
 .glow-text {
-  text-shadow: 0 0 28px rgba(59, 158, 255, 0.28);
+  text-shadow:
+    0 0 30px rgba(59, 158, 255, 0.32),
+    0 0 60px rgba(34, 211, 238, 0.12);
+}
+
+.text-gradient-ai {
+  background: linear-gradient(120deg, #f4f7ff 0%, #67e8f9 45%, #3b9eff 75%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .grid-fade {
   background-image:
-    linear-gradient(rgba(59, 158, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(59, 158, 255, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(59, 158, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 158, 255, 0.055) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at center, black 18%, transparent 72%);
+}
+
+.hud-grid {
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes scan-sweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(420%);
+  }
+}
+
+.animate-scan-sweep {
+  animation: scan-sweep 6.5s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
