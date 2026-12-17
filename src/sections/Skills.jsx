@@ -19,7 +19,7 @@ export function Skills() {
         <SectionHeading
           eyebrow="Technology Ecosystem"
           title="Technical toolkit"
-          description="Technologies used across projects and coursework. Select a cluster or hover any node to inspect its stack."
+          description="Technologies and tools I have worked with across academic and personal AI/ML and full-stack projects."
         />
 
         {/* Interactive Cluster Filter Bar */}

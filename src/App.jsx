@@ -3,6 +3,7 @@ import { BootSequence } from "./components/BootSequence"
 import { CustomCursor } from "./components/CustomCursor"
 import { Footer } from "./components/Footer"
 import { Navbar } from "./components/Navbar"
+import { achievements } from "./data/achievements"
 import { navLinks } from "./data/nav"
 import { useActiveSection } from "./hooks/useActiveSection"
 import { About } from "./sections/About"
@@ -13,7 +14,10 @@ import { Hero } from "./sections/Hero"
 import { Projects } from "./sections/Projects"
 import { Skills } from "./sections/Skills"
 
-const sectionIds = [...navLinks.map((link) => link.id), "achievements"]
+const sectionIds = [
+  ...navLinks.map((link) => link.id),
+  ...(achievements.length > 0 ? ["achievements"] : []),
+]
 
 export default function App() {
   const activeId = useActiveSection(sectionIds)
@@ -36,7 +40,7 @@ export default function App() {
         <Skills />
         <Projects />
         <Experience />
-        <Achievements />
+        {achievements.length > 0 ? <Achievements /> : null}
         <Contact />
       </main>
       <Footer />

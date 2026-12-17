@@ -12,7 +12,7 @@ export function Projects() {
         <SectionHeading
           eyebrow="Research & Systems"
           title="Featured projects"
-          description="Selected work in AI, machine learning, and full-stack product development. GitHub and live demo links are placeholders until you add the real URLs."
+          description="Selected projects across artificial intelligence, machine learning, and full-stack software development."
         />
 
         <div className="grid gap-6 lg:grid-cols-3">

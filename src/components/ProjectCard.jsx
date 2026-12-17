@@ -4,7 +4,14 @@ import { MagneticButton } from "./MagneticButton"
 import { ProjectVisual } from "./ProjectVisual"
 import { TiltCard } from "./TiltCard"
 
+function isValidUrl(url) {
+  return Boolean(url && url !== "#")
+}
+
 export function ProjectCard({ project, featured = false }) {
+  const hasGithub = isValidUrl(project.github)
+  const hasDemo = isValidUrl(project.liveDemo)
+
   return (
     <TiltCard
       maxTilt={featured ? 4 : 6}
@@ -28,7 +35,7 @@ export function ProjectCard({ project, featured = false }) {
           <div className="pointer-events-none absolute top-4 left-4 flex items-center gap-2 rounded-full border border-white/15 bg-[#05070f]/75 px-3 py-1 backdrop-blur-md">
             <Layers size={12} className="text-cyan" aria-hidden="true" />
             <span className="font-mono text-[10px] tracking-[0.18em] text-snow uppercase">
-              {featured ? "Flagship AI System" : project.shortTitle}
+              {featured ? "Featured AI System" : project.shortTitle}
             </span>
           </div>
         </div>
@@ -64,48 +71,48 @@ export function ProjectCard({ project, featured = false }) {
             </ul>
           ) : null}
 
-          <ul className="mt-5 flex flex-wrap gap-2">
-            {project.technologies.map((tech) => (
-              <li
-                key={tech}
-                className="rounded-full border border-white/12 bg-white/5 px-2.5 py-1 font-mono text-[11px] tracking-wide text-cyan transition hover:border-cyan/45 hover:bg-cyan/10"
-              >
-                {tech}
-              </li>
-            ))}
-          </ul>
+          {project.technologies?.length ? (
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {project.technologies.map((tech) => (
+                <li
+                  key={tech}
+                  className="rounded-full border border-white/12 bg-white/5 px-2.5 py-1 font-mono text-[11px] tracking-wide text-cyan transition hover:border-cyan/45 hover:bg-cyan/10"
+                >
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          ) : null}
 
-          <div className="mt-auto flex flex-wrap gap-3 pt-6">
-            <MagneticButton
-              href={project.github}
-              strength={0.18}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/4 px-4 py-2 text-sm text-snow transition hover:border-electric/60 hover:bg-electric/12"
-              {...(project.github === "#"
-                ? {
-                    "aria-disabled": true,
-                    onClick: (event) => event.preventDefault(),
-                  }
-                : { target: "_blank", rel: "noreferrer" })}
-            >
-              <GitHubIcon size={16} />
-              GitHub
-            </MagneticButton>
+          {hasGithub || hasDemo ? (
+            <div className="mt-auto flex flex-wrap gap-3 pt-6">
+              {hasGithub ? (
+                <MagneticButton
+                  href={project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  strength={0.18}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/4 px-4 py-2 text-sm text-snow transition hover:border-electric/60 hover:bg-electric/12"
+                >
+                  <GitHubIcon size={16} />
+                  GitHub
+                </MagneticButton>
+              ) : null}
 
-            <MagneticButton
-              href={project.liveDemo}
-              strength={0.18}
-              className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-electric to-cyan px-4 py-2 text-sm font-semibold text-ink shadow-[0_0_20px_rgba(59,158,255,0.28)] transition hover:shadow-[0_0_28px_rgba(34,211,238,0.45)]"
-              {...(project.liveDemo === "#"
-                ? {
-                    "aria-disabled": true,
-                    onClick: (event) => event.preventDefault(),
-                  }
-                : { target: "_blank", rel: "noreferrer" })}
-            >
-              <ExternalLink size={16} aria-hidden="true" />
-              Live Demo
-            </MagneticButton>
-          </div>
+              {hasDemo ? (
+                <MagneticButton
+                  href={project.liveDemo}
+                  target="_blank"
+                  rel="noreferrer"
+                  strength={0.18}
+                  className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-electric to-cyan px-4 py-2 text-sm font-semibold text-ink shadow-[0_0_20px_rgba(59,158,255,0.28)] transition hover:shadow-[0_0_28px_rgba(34,211,238,0.45)]"
+                >
+                  <ExternalLink size={16} aria-hidden="true" />
+                  Live Demo
+                </MagneticButton>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       </div>
     </TiltCard>

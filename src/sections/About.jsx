@@ -3,35 +3,49 @@ import { IdentityReticle } from "../components/IdentityReticle"
 import { MotionSection } from "../components/MotionSection"
 import { SectionHeading } from "../components/SectionHeading"
 import { TiltCard } from "../components/TiltCard"
-import { profile } from "../data/profile"
-
-const cards = [
-  {
-    icon: Lightbulb,
-    code: "01 // FOCUS",
-    title: "Focus",
-    body: profile.about.interests,
-  },
-  {
-    icon: Target,
-    code: "02 // METHOD",
-    title: "Approach",
-    body: profile.about.approach,
-  },
-  {
-    icon: GraduationCap,
-    code: "03 // ACADEMIC",
-    title: "Education",
-    body: `${profile.education.degree} at ${profile.education.university} (${profile.education.year}). ${profile.education.details}`,
-  },
-]
+import { personal } from "../data/personal"
 
 export function About() {
+  const { education } = personal
+  const hasEducation = Boolean(education.degree || education.university)
+
+  const cards = [
+    {
+      icon: Lightbulb,
+      code: "01 // FOCUS",
+      title: "Focus",
+      body: personal.about.focus,
+    },
+    {
+      icon: Target,
+      code: "02 // APPROACH",
+      title: "Approach",
+      body: personal.about.approach,
+    },
+    ...(hasEducation
+      ? [
+          {
+            icon: GraduationCap,
+            code: "03 // EDUCATION",
+            title: "Education",
+            body: [
+              education.degree,
+              education.university ? `at ${education.university}` : "",
+              education.period ? `(${education.period})` : "",
+              education.details,
+            ]
+              .filter(Boolean)
+              .join(" "),
+          },
+        ]
+      : []),
+  ]
+
   return (
     <section id="about" className="mx-auto max-w-6xl px-4 py-22 sm:px-6">
       <MotionSection>
         <SectionHeading
-          eyebrow="Digital Identity"
+          eyebrow="About Me"
           title="Building intelligence with purpose"
         />
 
@@ -42,37 +56,47 @@ export function About() {
           className="mb-8 rounded-3xl p-6 sm:p-8 lg:p-10"
         >
           <div className="hud-grid pointer-events-none absolute inset-0 opacity-35" />
-          <div className="relative grid items-center gap-8 lg:grid-cols-[0.75fr_1.25fr]">
+          <div className="relative grid items-center gap-8 lg:grid-cols-[0.72fr_1.28fr]">
             <div className="flex flex-col items-center">
               <IdentityReticle />
               <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-cyan/25 bg-cyan/8 px-3 py-1 font-mono text-[11px] tracking-[0.18em] text-cyan uppercase">
                 <Cpu size={13} aria-hidden="true" />
-                {profile.role}
+                {personal.role}
               </div>
             </div>
 
             <div>
               <div className="flex flex-wrap items-center gap-3 font-mono text-xs tracking-[0.18em] text-cyan/90 uppercase">
-                <span>Subject // {profile.name}</span>
-                <span className="text-white/20">•</span>
-                <span className="text-mist">{profile.location}</span>
+                <span>{personal.name}</span>
+                {personal.location ? (
+                  <>
+                    <span className="text-white/20">•</span>
+                    <span className="text-mist">{personal.location}</span>
+                  </>
+                ) : null}
               </div>
 
-              <p className="mt-4 text-lg leading-relaxed text-snow/95 sm:text-xl">
-                {profile.about.intro}
-              </p>
+              <div className="mt-4 space-y-3.5 text-base leading-relaxed text-snow/90 sm:text-[1.06rem]">
+                {personal.about.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
 
               <div className="mt-6 flex flex-wrap gap-3 border-t border-white/10 pt-5 font-mono text-xs text-mist">
                 <span className="rounded-lg border border-white/10 bg-white/4 px-3 py-1.5">
                   Core Mission:{" "}
-                  <span className="text-cyan">{profile.tagline}</span>
+                  <span className="text-cyan">{personal.tagline}</span>
                 </span>
               </div>
             </div>
           </div>
         </TiltCard>
 
-        <div className="grid gap-5 md:grid-cols-3">
+        <div
+          className={`grid gap-5 ${
+            cards.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"
+          }`}
+        >
           {cards.map((card) => {
             const Icon = card.icon
             return (

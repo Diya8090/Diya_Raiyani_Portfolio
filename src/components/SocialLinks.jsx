@@ -1,14 +1,22 @@
 import { Mail } from "lucide-react"
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons"
-import { profile } from "../data/profile"
-
-const links = [
-  { href: profile.github, label: "GitHub", icon: GitHubIcon },
-  { href: profile.linkedin, label: "LinkedIn", icon: LinkedInIcon },
-  { href: `mailto:${profile.email}`, label: "Email", icon: Mail },
-]
+import { personal } from "../data/personal"
 
 export function SocialLinks({ className = "" }) {
+  const links = [
+    personal.github
+      ? { href: personal.github, label: "GitHub", icon: GitHubIcon }
+      : null,
+    personal.linkedin
+      ? { href: personal.linkedin, label: "LinkedIn", icon: LinkedInIcon }
+      : null,
+    personal.email
+      ? { href: `mailto:${personal.email}`, label: "Email", icon: Mail }
+      : null,
+  ].filter(Boolean)
+
+  if (links.length === 0) return null
+
   return (
     <ul className={`flex items-center gap-3 ${className}`}>
       {links.map(({ href, label, icon: Icon }) => (

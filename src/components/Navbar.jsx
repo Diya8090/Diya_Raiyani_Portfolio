@@ -8,7 +8,7 @@ import {
   useSpring,
 } from "framer-motion"
 import { navLinks } from "../data/nav"
-import { profile } from "../data/profile"
+import { personal } from "../data/personal"
 
 export function Navbar({ activeId }) {
   const [open, setOpen] = useState(false)
@@ -33,9 +33,9 @@ export function Navbar({ activeId }) {
           className="group flex items-center gap-2.5 font-display text-lg font-semibold tracking-wide text-snow"
         >
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-cyan/30 bg-cyan/10 font-mono text-xs text-cyan shadow-[0_0_16px_rgba(34,211,238,0.18)] transition group-hover:border-cyan/60">
-            {profile.shortName}
+            {personal.shortName}
           </span>
-          <span className="hidden text-snow/90 sm:inline">{profile.name}</span>
+          <span className="hidden text-snow/90 sm:inline">{personal.name}</span>
         </a>
 
         <ul className="hidden items-center gap-1 lg:flex">

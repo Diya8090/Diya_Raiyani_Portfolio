@@ -1,6 +1,6 @@
 import { ArrowUp } from "lucide-react"
 import { navLinks } from "../data/nav"
-import { profile } from "../data/profile"
+import { personal } from "../data/personal"
 import { SocialLinks } from "./SocialLinks"
 
 const CURRENT_YEAR = new Date().getFullYear()
@@ -10,8 +10,8 @@ export function Footer() {
     <footer className="border-t border-white/8">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 sm:px-6 lg:flex-row lg:items-start lg:justify-between">
         <div>
-          <p className="font-display text-lg font-semibold text-snow">{profile.name}</p>
-          <p className="mt-2 max-w-sm text-sm text-mist">{profile.tagline}</p>
+          <p className="font-display text-lg font-semibold text-snow">{personal.name}</p>
+          <p className="mt-2 max-w-sm text-sm text-mist">{personal.tagline}</p>
         </div>
 
         <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
@@ -36,7 +36,7 @@ export function Footer() {
         </div>
       </div>
       <p className="border-t border-white/8 px-4 py-4 text-center text-xs text-mist/80">
-        © {CURRENT_YEAR} {profile.name}. Built for showcasing AI/ML work.
+        © {CURRENT_YEAR} {personal.name}. Built for showcasing AI/ML work.
       </p>
     </footer>
   )

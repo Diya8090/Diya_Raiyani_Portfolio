@@ -1,11 +1,11 @@
 import { lazy, Suspense } from "react"
-import { ArrowRight, Download, Sparkles } from "lucide-react"
+import { ArrowRight, Download, Mail, Sparkles } from "lucide-react"
 import { motion, useReducedMotion } from "framer-motion"
 import { MagneticButton } from "../components/MagneticButton"
 import { NeuralNetworkVisual } from "../components/NeuralNetworkVisual"
 import { SocialLinks } from "../components/SocialLinks"
 import { WebGLErrorBoundary } from "../components/WebGLErrorBoundary"
-import { profile } from "../data/profile"
+import { personal } from "../data/personal"
 import { useExperienceCapabilities } from "../hooks/useExperienceCapabilities"
 
 const NeuralCore3D = lazy(() => import("../components/NeuralCore3D"))
@@ -15,8 +15,7 @@ export function Hero() {
   const { hasWebGL, isMobile, prefersReducedMotion } = useExperienceCapabilities()
   const use3D = hasWebGL && !prefersReducedMotion
 
-  // Split headline gracefully into two cinematic parts while preserving exact wording
-  const [firstSentence, secondSentence] = profile.headline.split(". ")
+  const [firstSentence, secondSentence] = personal.headline.split(". ")
 
   return (
     <section
@@ -35,7 +34,7 @@ export function Hero() {
             <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan" />
           </span>
           <span className="font-mono text-[11px] tracking-[0.22em] text-cyan uppercase">
-            {profile.role} · AI Lab Interface
+            {personal.role}
           </span>
         </div>
 
@@ -47,14 +46,18 @@ export function Hero() {
         </h1>
 
         <p className="mt-5 max-w-xl text-lg leading-relaxed text-mist">
-          {profile.subtitle}
+          {personal.subtitle}
         </p>
 
         <div className="mt-5 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/4 px-3.5 py-2 text-sm text-snow/85">
           <Sparkles size={15} className="text-electric" aria-hidden="true" />
-          <span className="font-medium text-snow">{profile.name}</span>
-          <span className="text-mist/60">·</span>
-          <span className="text-mist">{profile.location}</span>
+          <span className="font-medium text-snow">{personal.name}</span>
+          {personal.location ? (
+            <>
+              <span className="text-mist/60">·</span>
+              <span className="text-mist">{personal.location}</span>
+            </>
+          ) : null}
         </div>
 
         <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -70,13 +73,24 @@ export function Hero() {
             />
           </MagneticButton>
 
-          <MagneticButton
-            href={profile.resumePath}
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/4 px-6 py-3 text-sm font-medium text-snow backdrop-blur-md transition hover:border-cyan/50 hover:bg-cyan/10"
-          >
-            <Download size={16} aria-hidden="true" />
-            Download Resume
-          </MagneticButton>
+          {personal.resumePath ? (
+            <MagneticButton
+              href={personal.resumePath}
+              download
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/4 px-6 py-3 text-sm font-medium text-snow backdrop-blur-md transition hover:border-cyan/50 hover:bg-cyan/10"
+            >
+              <Download size={16} aria-hidden="true" />
+              Download Resume
+            </MagneticButton>
+          ) : (
+            <MagneticButton
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/4 px-6 py-3 text-sm font-medium text-snow backdrop-blur-md transition hover:border-cyan/50 hover:bg-cyan/10"
+            >
+              <Mail size={16} aria-hidden="true" />
+              Get in Touch
+            </MagneticButton>
+          )}
         </div>
 
         <SocialLinks className="mt-8" />
@@ -88,13 +102,11 @@ export function Hero() {
         transition={{ duration: 0.8, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
         className="holo-panel relative overflow-hidden rounded-[2rem] p-3 sm:p-4"
       >
-        {/* Subtle atmospheric core glow behind canvas */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,158,255,0.2),rgba(139,124,255,0.08)_45%,transparent_72%)]"
         />
 
-        {/* Laboratory HUD corner headers */}
         <div className="pointer-events-none relative z-10 flex items-center justify-between px-3 pt-2">
           <div className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_8px_#22d3ee]" />

@@ -1,3 +1,5 @@
+import { personal } from "./personal"
+
 export const experience = [
   {
     id: "ta-dbms",
@@ -6,18 +8,22 @@ export const experience = [
     organization: "Darshan University",
     period: "June 2026 – Present",
     description:
-      "Supporting DBMS coursework by helping students understand database concepts, assignments, and practical problem-solving.",
+      "Supporting students in understanding Database Management Systems concepts, assisting with practical SQL exercises, and helping students strengthen their database fundamentals.",
   },
 ]
 
-export const education = [
-  {
-    id: "degree",
-    type: "education",
-    title: "[Your Degree, e.g. B.Tech in Computer Engineering]",
-    organization: "[University Name]",
-    period: "[Start Year] – [Graduation Year]",
-    description:
-      "[Add a short note about your academic focus, relevant coursework, or research interests.]",
-  },
-]
+const { degree, university, period, details } = personal.education
+
+export const education =
+  degree || university
+    ? [
+        {
+          id: "degree",
+          type: "education",
+          title: degree,
+          organization: university,
+          period,
+          description: details,
+        },
+      ]
+    : []

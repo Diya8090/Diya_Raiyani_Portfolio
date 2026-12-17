@@ -5,7 +5,7 @@ import { MagneticButton } from "../components/MagneticButton"
 import { MotionSection } from "../components/MotionSection"
 import { SectionHeading } from "../components/SectionHeading"
 import { TiltCard } from "../components/TiltCard"
-import { profile } from "../data/profile"
+import { personal } from "../data/personal"
 
 const initialForm = { name: "", email: "", subject: "", message: "" }
 
@@ -29,6 +29,10 @@ export function Contact() {
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState("")
 
+  const hasChannels = Boolean(
+    personal.email || personal.github || personal.linkedin,
+  )
+
   const onChange = (event) => {
     const { name, value } = event.target
     setForm((prev) => ({ ...prev, [name]: value }))
@@ -43,7 +47,7 @@ export function Contact() {
       return
     }
     setStatus(
-      "Form looks good. Email delivery is not connected yet — please reach out directly using the contact details on this page.",
+      "Message validated locally. Direct email delivery is not connected yet on this static site.",
     )
   }
 
@@ -56,80 +60,99 @@ export function Contact() {
         <SectionHeading
           eyebrow="Transmission Console"
           title="Let’s build something intelligent"
-          description="Use the form for a first draft. Until an email service is connected, messages stay on this page."
+          description="Reach out to collaborate on AI/ML applications, research ideas, or full-stack software development."
         />
 
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <TiltCard as="div" maxTilt={5} className="rounded-3xl p-6 sm:p-7">
             <div className="flex items-center justify-between">
               <h3 className="font-display text-xl font-semibold text-snow">
-                Direct channels
+                Connect with {personal.name}
               </h3>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan/25 bg-cyan/10 px-2.5 py-1 font-mono text-[10px] tracking-[0.16em] text-cyan uppercase">
                 <Radio size={12} aria-hidden="true" />
-                Active Nodes
+                Open
               </span>
             </div>
 
             <p className="mt-3 text-sm leading-relaxed text-mist">
-              Open to AI/ML engineering roles, research collaborations, and
-              intelligent software projects.
+              {personal.professionalIntro}
             </p>
 
-            <ul className="mt-6 space-y-3.5">
-              <li>
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="group flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/4 p-3.5 text-sm text-mist transition hover:border-cyan/45 hover:bg-cyan/8 hover:text-snow"
-                >
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan/25 bg-cyan/10 text-cyan transition group-hover:shadow-[0_0_16px_rgba(34,211,238,0.3)]">
-                    <Mail size={18} aria-hidden="true" />
-                  </span>
-                  <div>
-                    <p className="font-mono text-[10px] tracking-[0.18em] text-cyan/80 uppercase">
-                      Email
-                    </p>
-                    <p className="text-snow/90">{profile.email}</p>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/4 p-3.5 text-sm text-mist transition hover:border-cyan/45 hover:bg-cyan/8 hover:text-snow"
-                >
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-electric/25 bg-electric/10 text-electric transition group-hover:text-cyan group-hover:shadow-[0_0_16px_rgba(59,158,255,0.3)]">
-                    <GitHubIcon size={18} />
-                  </span>
-                  <div>
-                    <p className="font-mono text-[10px] tracking-[0.18em] text-electric/90 uppercase">
-                      Code Repository
-                    </p>
-                    <p className="text-snow/90">GitHub profile</p>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/4 p-3.5 text-sm text-mist transition hover:border-cyan/45 hover:bg-cyan/8 hover:text-snow"
-                >
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-violet/30 bg-violet/12 text-violet transition group-hover:text-cyan group-hover:shadow-[0_0_16px_rgba(139,124,255,0.3)]">
-                    <LinkedInIcon size={18} />
-                  </span>
-                  <div>
-                    <p className="font-mono text-[10px] tracking-[0.18em] text-violet/90 uppercase">
-                      Professional Network
-                    </p>
-                    <p className="text-snow/90">LinkedIn profile</p>
-                  </div>
-                </a>
-              </li>
-            </ul>
+            {hasChannels ? (
+              <ul className="mt-6 space-y-3.5">
+                {personal.email ? (
+                  <li>
+                    <a
+                      href={`mailto:${personal.email}`}
+                      className="group flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/4 p-3.5 text-sm text-mist transition hover:border-cyan/45 hover:bg-cyan/8 hover:text-snow"
+                    >
+                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan/25 bg-cyan/10 text-cyan transition group-hover:shadow-[0_0_16px_rgba(34,211,238,0.3)]">
+                        <Mail size={18} aria-hidden="true" />
+                      </span>
+                      <div>
+                        <p className="font-mono text-[10px] tracking-[0.18em] text-cyan/80 uppercase">
+                          Email
+                        </p>
+                        <p className="text-snow/90">{personal.email}</p>
+                      </div>
+                    </a>
+                  </li>
+                ) : null}
+
+                {personal.github ? (
+                  <li>
+                    <a
+                      href={personal.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/4 p-3.5 text-sm text-mist transition hover:border-cyan/45 hover:bg-cyan/8 hover:text-snow"
+                    >
+                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-electric/25 bg-electric/10 text-electric transition group-hover:text-cyan group-hover:shadow-[0_0_16px_rgba(59,158,255,0.3)]">
+                        <GitHubIcon size={18} />
+                      </span>
+                      <div>
+                        <p className="font-mono text-[10px] tracking-[0.18em] text-electric/90 uppercase">
+                          Code Repository
+                        </p>
+                        <p className="text-snow/90">GitHub profile</p>
+                      </div>
+                    </a>
+                  </li>
+                ) : null}
+
+                {personal.linkedin ? (
+                  <li>
+                    <a
+                      href={personal.linkedin}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/4 p-3.5 text-sm text-mist transition hover:border-cyan/45 hover:bg-cyan/8 hover:text-snow"
+                    >
+                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-violet/30 bg-violet/12 text-violet transition group-hover:text-cyan group-hover:shadow-[0_0_16px_rgba(139,124,255,0.3)]">
+                        <LinkedInIcon size={18} />
+                      </span>
+                      <div>
+                        <p className="font-mono text-[10px] tracking-[0.18em] text-violet/90 uppercase">
+                          Professional Network
+                        </p>
+                        <p className="text-snow/90">LinkedIn profile</p>
+                      </div>
+                    </a>
+                  </li>
+                ) : null}
+              </ul>
+            ) : (
+              <div className="mt-6 rounded-2xl border border-white/10 bg-white/4 p-4 text-sm text-mist">
+                <p className="font-mono text-[10px] tracking-[0.18em] text-cyan uppercase">
+                  Direct Channels
+                </p>
+                <p className="mt-2 leading-relaxed">
+                  Email, GitHub, and LinkedIn links will appear here once added
+                  to your profile configuration.
+                </p>
+              </div>
+            )}
           </TiltCard>
 
           <form
@@ -142,7 +165,7 @@ export function Contact() {
                 Message Interface
               </span>
               <span className="font-mono text-[10px] tracking-[0.16em] text-mist/70 uppercase">
-                Draft Mode
+                Inquiry Form
               </span>
             </div>
 

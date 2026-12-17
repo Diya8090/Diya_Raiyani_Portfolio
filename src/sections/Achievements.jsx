@@ -17,7 +17,7 @@ export function Achievements() {
         <SectionHeading
           eyebrow="Milestones"
           title="Achievements & certifications"
-          description="Placeholder entries — replace these with verified certificates, workshops, and events."
+          description="Verified certifications, workshops, and technical milestones."
         />
         <div className="grid gap-5 md:grid-cols-3">
           {achievements.map((item) => {
